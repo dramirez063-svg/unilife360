@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>UNILIFE 360 – EBC Toluca</title>
+  <meta name="description" content="UNILIFE 360: Noticias, eventos, mentorías, trabajos, perfil y vida estudiantil de EBC Campus Toluca."/>
+  <style>
+    :root {
+      --azul:#002B5B; --azul-2:#0a3f80; --fondo:#f0f2f5; --texto:#333; --card:#fff;
+      --radio:14px; --shadow:0 6px 18px rgba(0,0,0,.12);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--fondo);color:var(--texto)}
+    header{background:linear-gradient(180deg,var(--azul),var(--azul-2));color:#fff;padding:22px 16px;text-align:center;position:sticky;top:0;z-index:5}
+    header .brand{display:flex;gap:12px;align-items:center;justify-content:center}
+    header img.logo{height:28px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.15))}
+    header h1{margin:6px 0 2px;font-size:22px;letter-spacing:.4px}
+    header p{margin:0;opacity:.9;font-size:14px}
+    main{max-width:980px;margin:0 auto;padding:20px}
+    .pantalla{display:none;animation:fade .2s ease}
+    .visible{display:block}
+    @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+    .panel{background:var(--card);border-radius:var(--radio);box-shadow:var(--shadow);padding:20px;margin:16px auto;max-width:620px}
+    .panel h2{margin:0 0 10px;color:var(--azul)}
+    .panel p.lead{margin:0 0 14px;opacity:.9}
+    input,button,textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #d9d9d9;font-size:16px}
+    button{background:var(--azul);color:#fff;border:none;cursor:pointer;transition:.2s}
+    button:hover{background:#0055aa}
+    .btns{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+    @media (min-width:560px){.btns{grid-template-columns:repeat(2,1fr)}}
+    .grid{display:grid;gap:16px}
+    @media (min-width:720px){.grid{grid-template-columns:repeat(2,1fr)}}
+    .card{background:var(--card);border-radius:var(--radio);box-shadow:var(--shadow);overflow:hidden}
+    .card img{display:block;width:100%;height:auto;object-fit:cover;aspect-ratio:16/9}
+    .card .content{padding:14px}
+    .card h3{margin:0 0 6px;color:var(--azul)}
+    .card p{margin:0 0 8px;line-height:1.45}
+    .meta{font-size:13px;opacity:.8}
+    nav.top-actions{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 0}
+    nav.top-actions button{width:auto}
+    footer{padding:28px 16px;text-align:center;font-size:13px;opacity:.8}
+    .back{margin-top:12px}
+    .perfil-form, .mentorias-form, .trabajos-form {margin-top:20px;}
+    .file-input {font-size:14px;}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img class="logo" src="https://www.ebc.mx/wp-content/uploads/2024/10/ebc_logo-1-1.png" alt="EBC" />
+      <h1>UNILIFE 360 – Campus Toluca</h1>
+    </div>
+    <p>Tu vida universitaria en un solo lugar</p>
+  </header>
+  <main>
+    <!-- REGISTRO -->
+    <section id="pantallaRegistro" class="pantalla visible">
+      <div class="panel">
+        <h2>Crear cuenta</h2>
+        <p class="lead">Regístrate para acceder al menú principal.</p>
+        <form id="formRegistro">
+          <input id="usuario" name="usuario" type="email" placeholder="Correo electrónico" required/>
+          <input id="password" name="password" type="password" placeholder="Contraseña" required/>
+          <button type="submit">Registrarme</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- MENÚ PRINCIPAL -->
+    <section id="pantallaMenu" class="pantalla">
+      <div class="panel">
+        <h2>Bienvenido(a) 👋</h2>
+        <p class="lead">UNILIFE 360 reúne noticias, eventos, mentorías, trabajos y perfil.</p>
+        <div class="btns">
+          <button onclick="mostrarPantalla('Noticias')">📰 Noticias</button>
+          <button onclick="mostrarPantalla('Eventos')">📅 Eventos</button>
+          <button onclick="mostrarPantalla('Mentorias')">🎓 Mentorías</button>
+          <button onclick="mostrarPantalla('Trabajos')">📂 Trabajos</button>
+          <button onclick="mostrarPantalla('Perfil')">👤 Perfil</button>
+          <button onclick="cerrarSesion()">🚪 Cerrar sesión</button>
+        </div>
+      </div>
+      <div class="grid">
+        <figure class="card"><img src="https://www.ebc.mx/wp-content/uploads/elementor/thumbs/DCF0116-Editar-scaled-quznwyam3xo8ewntshyfgrldyimv1jshp6vjmdd34k.jpg" alt="Patio central"/><figcaption class="content"><h3>Patio central</h3><p>Zona de encuentro con mesas y sombra para estudiar.</p></figcaption></figure>
+        <figure class="card"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b" alt="Biblioteca"><figcaption class="content"><h3>Biblioteca</h3><p>Nuevo espacio de lectura y estudio colaborativo.</p></figcaption></figure>
+      </div>
+    </section>
+
+    <!-- NOTICIAS -->
+    <section id="pantallaNoticias" class="pantalla">
+      <div class="panel">
+        <h2>📰 Noticias</h2>
+        <nav class="top-actions"><button onclick="volverMenu()">⬅ Volver</button></nav>
+      </div>
+      <article class="card"><img src="https://images.unsplash.com/photo-1532619187608-e5375cab36c9" alt="Convocatoria"><div class="content"><h3>Convocatorias abiertas</h3><p>Consulta becas y concursos activos en EBC Toluca.</p></div></article>
+      <article class="card"><img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb" alt="Premios"><div class="content"><h3>Premiación de proyectos</h3><p>Estudiantes fueron reconocidos por su innovación.</p></div></article>
+    </section>
+
+    <!-- EVENTOS -->
+    <section id="pantallaEventos" class="pantalla">
+      <div class="panel">
+        <h2>📅 Eventos</h2>
+        <nav class="top-actions"><button onclick="volverMenu()">⬅ Volver</button></nav>
+      </div>
+      <article class="card"><img src="https://images.unsplash.com/photo-1503428593586-e225b39bddfe" alt="Hackathon"><div class="content"><h3>Hackathon 2025</h3><p>Maratón de ideas y tecnología para resolver retos reales.</p></div></article>
+      <article class="card"><img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d" alt="Networking"><div class="content"><h3>Networking Brunch</h3><p>Conecta con egresados y empresas invitadas.</p></div></article>
+    </section>
+
+    <!-- MENTORÍAS -->
+    <section id="pantallaMentorias" class="pantalla">
+      <div class="panel">
+        <h2>🎓 Mentorías</h2>
+        <nav class="top-actions"><button onclick="volverMenu()">⬅ Volver</button></nav>
+      </div>
+      <form class="mentorias-form">
+        <label>Tema de interés:</label>
+        <textarea placeholder="Ejemplo: Finanzas, emprendimiento, técnicas de estudio..."></textarea>
+        <button type="submit">Solicitar mentoría</button>
+      </form>
+    </section>
+
+    <!-- TRABAJOS -->
+    <section id="pantallaTrabajos" class="pantalla">
+      <div class="panel">
+        <h2>📂 Trabajos</h2>
+        <nav class="top-actions"><button onclick="volverMenu()">⬅ Volver</button></nav>
+      </div>
+      <form class="trabajos-form">
+        <label>Sube tu trabajo:</label>
+        <input type="file" class="file-input" accept="image/*,application/pdf,application/msword"/>
+        <button type="submit">Subir</button>
+      </form>
+    </section>
+
+    <!-- PERFIL -->
+    <section id="pantallaPerfil" class="pantalla">
+      <div class="panel">
+        <h2>👤 Perfil</h2>
+        <nav class="top-actions"><button onclick="volverMenu()">⬅ Volver</button></nav>
+      </div>
+      <form class="perfil-form">
+        <label>Foto de perfil:</label>
+        <input type="file" class="file-input" accept="image/*"/>
+        <label>Biografía:</label>
+        <textarea placeholder="Escribe algo sobre ti..."></textarea>
+        <button type="submit">Guardar</button>
+      </form>
+    </section>
+  </main>
+  <footer>
+    <small>© UNILIFE 360 – EBC Toluca</small>
+  </footer>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getAuth, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+  // --- CONFIGURACIÓN FIREBASE ---
+  const firebaseConfig = {
+    apiKey: "AIzaSyDvG2Rdf7RBifAaTtRKXzoUGnmE10RP9us",
+    authDomain: "unilife360-25b79.firebaseapp.com",
+    projectId: "unilife360-25b79",
+    storageBucket: "unilife360-25b79.firebasestorage.app",
+    messagingSenderId: "735151035383",
+    appId: "1:735151035383:web:93697fb89df2c51a2b14f2",
+    measurementId: "G-40J6L9KSJH"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  // --- FUNCIÓN GENERAL PARA MOSTRAR PANTALLAS ---
+  function mostrarPantalla(nombre) {
+    const pantalla = document.querySelector("#pantalla" + nombre);
+    if (!pantalla) {
+      alert("⚠ La pantalla '" + nombre + "' no existe.");
+      return;
+    }
+    document.querySelectorAll(".pantalla").forEach(p => p.classList.remove("visible"));
+    pantalla.classList.add("visible");
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  function volverMenu(){ mostrarPantalla("Menu"); }
+
+  function cerrarSesion(){
+    signOut(auth)
+      .then(()=> mostrarPantalla("Registro"))
+      .catch(err => alert("Error al cerrar sesión: " + err.message));
+  }
+
+  // --- REGISTRO DE USUARIO ---
+  document.getElementById("formRegistro").addEventListener("submit", async e => {
+    e.preventDefault();
+    const email = usuario.value.trim();
+    const pass = password.value.trim();
+    try {
+      await createUserWithEmailAndPassword(auth, email, pass);
+      mostrarPantalla("Menu");
+    } catch (error) {
+      alert("Error al registrar: " + error.message);
+    }
+  });
+
+  // --- GUARDADO DE MENTORÍAS ---
+  document.querySelector(".mentorias-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const tema = e.target.querySelector("textarea").value.trim();
+    if (!tema) return alert("Escribe un tema.");
+    try {
+      await addDoc(collection(db, "mentorias"), {
+        tema,
+        fecha: new Date().toISOString()
+      });
+      alert("Mentoría registrada ✅");
+      e.target.reset();
+    } catch (err) {
+      alert("Error al guardar: " + err.message);
+    }
+  });
+
+  // --- GUARDADO DE TRABAJOS (solo nombre, no archivo real) ---
+  document.querySelector(".trabajos-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const archivo = e.target.querySelector("input").files[0];
+    if (!archivo) return alert("Selecciona un archivo.");
+    try {
+      await addDoc(collection(db, "trabajos"), {
+        nombre: archivo.name,
+        fecha: new Date().toISOString()
+      });
+      alert("Trabajo registrado en base de datos ✅");
+      e.target.reset();
+    } catch (err) {
+      alert("Error al guardar trabajo: " + err.message);
+    }
+  });
+
+  // --- HACER FUNCIONES GLOBALES PARA BOTONES ---
+  window.mostrarPantalla = mostrarPantalla;
+  window.volverMenu = volverMenu;
+  window.cerrarSesion = cerrarSesion;
+</script>
+</body>
+</html>
